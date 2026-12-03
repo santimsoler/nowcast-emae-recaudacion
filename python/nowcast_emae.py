@@ -99,8 +99,9 @@ def _factores_estacionales(si, n):
     return S - cen
 
 
-def desestacionalizar(serie, z_ao=3.5):
-    """Devuelve la serie s.e. sin outliers aditivos (AO) y la lista de AO detectados."""
+def desestacionalizar(serie, z_ao=3.5, devolver_irregular=False):
+    """Devuelve la serie s.e. sin outliers aditivos (AO) y la lista de AO detectados.
+    Con devolver_irregular=True devuelve en cambio el componente irregular (log) y la máscara de AO."""
     L = np.log(serie.values)
     n, E = len(L), 24
     g_fin = np.mean(L[-12:] - L[-24:-12])
@@ -130,6 +131,8 @@ def desestacionalizar(serie, z_ao=3.5):
         if (nuevo == ao).all():
             break
         ao = nuevo
+    if devolver_irregular:
+        return pd.Series(I[nucleo], index=serie.index), ao[nucleo]
     sa = SA[nucleo] - np.where(ao[nucleo], I[nucleo], 0.0)
     return pd.Series(np.exp(sa), index=serie.index), list(serie.index[ao[nucleo]].strftime("%Y-%m"))
 

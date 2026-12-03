@@ -68,6 +68,19 @@ En cada mes se estima solo con la información disponible en ese momento: los pe
 | 03/12/2026 | nov-2026 | +0,28 % | −0,81 a +1,37 | pendiente | — |
 | 03/12/2026 | sep–nov 2026 (prom. 3m) | +0,40 % | −0,07 a +0,87 | pendiente | — |
 
+## Feriados y días hábiles
+
+`python/efecto_feriados.py` estima cuánto pierde cada tributo por un feriado en día de semana y por los días no hábiles al cierre del mes (calendario en `python/calendario.py`). Resultado en `resultados/efecto_feriados.csv`.
+
+| Tributo | Efecto de un feriado | Parte que se recupera en el mes |
+|---|---|---|
+| Débitos y Créditos | −0,73 % (t = −2,1) | ~85 % |
+| Derechos de Importación | −1,66 % (t = −3,0) | ~65 % |
+| Seguridad Social | −0,27 % (t = −2,2) | ~94 % |
+| IVA DGI | −0,13 % (no significativo) | ~97 % |
+
+La mayor parte de la actividad de un feriado se hace el primer día hábil siguiente. Corregir el factor por calendario no mejora el backtest (RMSE relativo mensual 0,968 contra 0,958), así que el modelo no lo usa.
+
 ## Estructura
 
 ```
@@ -77,6 +90,8 @@ data/
   recaudacion.csv           Recaudación mensual por tributo, millones de $ (datos.gob.ar)
   recaudacion_manual.csv    Último mes cargado a mano desde el informe de ARCA
 python/nowcast_emae.py      Pipeline completo (desestacionalización tipo X11)
+python/calendario.py        Feriados y días hábiles bancarios de Argentina, 2010-2026
+python/efecto_feriados.py   Estimación del efecto de los feriados sobre la recaudación
 R/nowcast_emae.R            Pipeline completo (X13-ARIMA-SEATS) + descarga de datos
 resultados/                 Backtests, métricas, tests, coeficientes, nowcast y registro de nowcasts publicados
 figuras/                    Gráficos
