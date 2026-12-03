@@ -1,4 +1,4 @@
 ,RMSE_pp,MAE_pp,RMSE_rel_Solo_conocido,correlacion,acierto_signo,sesgo_pp
-Factor_3m,0.515,0.3957,0.908,0.6397,0.6889,-0.0463
+Factor_3m,0.5155,0.3959,0.9088,0.6391,0.6889,-0.0463
 Solo_conocido,0.5672,0.4636,1.0,0.5156,0.7111,0.0393
 Cero,0.6443,0.5152,1.1358,,0.0,-0.0268

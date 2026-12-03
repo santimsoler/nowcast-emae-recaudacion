@@ -64,6 +64,9 @@ En cada mes se estima solo con la información disponible en ese momento: los pe
 |---|---|---|---|---|---|
 | 10/11/2026 | sep-2026 | −0,13 % | −1,24 a +0,98 | +1,1 % (24/11/2026) | +1,23 pp (dentro de la banda de 90 %) |
 | 27/11/2026 | oct-2026 | +0,07 % | −1,02 a +1,16 | pendiente | — |
+| 03/12/2026 | oct-2026 | +0,06 % | −1,03 a +1,15 | pendiente | — |
+| 03/12/2026 | nov-2026 | +0,28 % | −0,81 a +1,37 | pendiente | — |
+| 03/12/2026 | sep–nov 2026 (prom. 3m) | +0,40 % | −0,07 a +0,87 | pendiente | — |
 
 ## Estructura
 
@@ -116,7 +119,8 @@ Las dos versiones usan los mismos datos y la misma especificación, y solo difie
 
 - **El EMAE de `data/emae_sa.csv` combina tres vintages:** la serie previa hasta julio de 2025, las variaciones mensuales del informe del INDEC del 21/10/2026 para agosto y septiembre de 2025, y las del informe del 24/11/2026 desde octubre de 2025. Al actualizar desde el INDEC se reemplaza por una vintage única.
 - **La evaluación es pseudo tiempo real:** usa las últimas vintages, no los datos tal como se publicaron en cada momento.
-- **El último mes en `recaudacion_manual.csv` (octubre 2026) es parcial:** IVA DGI y Seguridad Social están estimados a partir de variaciones informadas en la prensa (ver la columna `fuente`).
+- **Los meses en `recaudacion_manual.csv` (octubre y noviembre 2026) salen de los informes de ARCA:** IVA impositivo, Débitos y Créditos y Derechos de Importación son exactos; Seguridad Social está llevada a la serie de aportes y contribuciones con la relación del año anterior (ver la columna `fuente`).
+- **La inflación de noviembre 2026 es provisoria:** 1,7 % del REM del BCRA, hasta que publique el INDEC.
 
 ## Referencias
 

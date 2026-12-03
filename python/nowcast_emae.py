@@ -143,7 +143,7 @@ b = b.reindex(cfi.index.union(b.index))
 b["infl"] = cfi["delta_IPC_mensual"].reindex(b.index) / 100
 
 outliers = {}
-sa_cfi, outliers["cfi"] = desestacionalizar(cfi["cfi_real"])
+sa_cfi, outliers["cfi"] = desestacionalizar(cfi["cfi_real"].dropna())
 b["x_cfi"] = np.log(sa_cfi).diff().reindex(b.index)
 
 IMPUESTOS = {"x_iva": "iva_dgi", "x_dyc": "debitos_creditos", "x_ss": "seg_social", "x_imp": "der_import"}

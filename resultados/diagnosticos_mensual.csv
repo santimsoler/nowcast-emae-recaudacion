@@ -1,4 +1,4 @@
 ,estadistico,p_valor
-Jarque-Bera,1.7406,0.4188
-Breusch-Pagan,5.9417,0.5466
-Breusch-Godfrey (3),5.494,0.139
+Jarque-Bera,1.7305,0.4209
+Breusch-Pagan,5.8967,0.5519
+Breusch-Godfrey (3),5.4944,0.139
